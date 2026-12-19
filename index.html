@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="英美戏剧和电影课程重点词汇练习网站">
+  <title>StageWords · 英美戏剧词场</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="返回首页">
+        <span class="brand-mark">SW</span>
+        <span><strong>StageWords</strong><small>英美戏剧词场</small></span>
+      </a>
+      <nav class="mode-tabs" aria-label="学习模式">
+        <button class="tab is-active" data-view="memorize">单词速记</button>
+        <button class="tab" data-view="cloze">选词填空</button>
+        <button class="tab" data-view="library">单词表库</button>
+      </nav>
+      <div class="source-count"><span id="totalWords">480</span> 词</div>
+    </header>
+
+    <main>
+      <section id="memorizeView" class="view is-active" aria-labelledby="memorizeTitle">
+        <div class="hero compact-hero">
+          <div>
+            <p class="eyebrow">MEMORY MODE</p>
+            <h1 id="memorizeTitle">从一幕戏，记住一个词</h1>
+            <p>按剧目学习。选择会或不会后查看释义；系统会依据作答结果与思考时长安排复习频率。</p>
+          </div>
+          <div class="progress-ring" aria-label="本专题进度">
+            <svg viewBox="0 0 120 120" role="img">
+              <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-value" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <span><strong id="progressPercent">0%</strong><small>本轮</small></span>
+          </div>
+        </div>
+
+        <div class="memorize-layout">
+          <aside class="unit-panel" aria-label="专题列表">
+            <div class="panel-title"><span>选择专题</span><small>6 UNITS</small></div>
+            <div id="unitList" class="unit-list"></div>
+          </aside>
+
+          <section class="study-stage" aria-live="polite">
+            <div class="stage-toolbar">
+              <div>
+                <span id="activeUnitTag" class="unit-tag">UNIT 1</span>
+                <span id="activeSection" class="section-label">全专题 · 80 词</span>
+              </div>
+              <button id="shuffleDeck" class="icon-button" title="打乱顺序" aria-label="打乱顺序">↝</button>
+            </div>
+
+            <article id="wordCard" class="word-card">
+              <span id="cardCounter" class="card-counter">01 / 80</span>
+              <p id="playLabel" class="play-label">ROMEO AND JULIET</p>
+              <h2 id="wordText">quench</h2>
+              <p id="phoneticText" class="phonetic">[kwentʃ]</p>
+
+              <div id="revealPanel" class="reveal-panel" hidden>
+                <p class="reveal-kicker">词表释义</p>
+                <p id="meaningText" class="meaning"></p>
+                <div id="detailText" class="detail-list"></div>
+              </div>
+
+              <div id="decisionButtons" class="decision-buttons">
+                <button id="dontKnowBtn" class="answer-button secondary"><span>×</span> 不会</button>
+                <button id="knowBtn" class="answer-button primary"><span>✓</span> 会</button>
+              </div>
+              <button id="nextBtn" class="next-button" hidden>记住了，下一个 <span>→</span></button>
+            </article>
+
+            <p class="keyboard-tip"><kbd>←</kbd> 不会　<kbd>→</kbd> 会　<kbd>Space</kbd> 快速跳过释义</p>
+          </section>
+        </div>
+      </section>
+
+      <section id="clozeView" class="view" aria-labelledby="clozeTitle">
+        <div class="hero cloze-hero">
+          <div>
+            <p class="eyebrow">CLOZE CHALLENGE</p>
+            <h1 id="clozeTitle">五词一组，放回语境</h1>
+            <p>每轮从全部单词中随机抽取 5 个，根据词表释义与搭配生成全新语境题。</p>
+          </div>
+          <button id="newRoundTop" class="outline-button">换一组题目 ↻</button>
+        </div>
+
+        <section class="word-bank-wrap" aria-labelledby="wordBankTitle">
+          <div class="section-heading">
+            <div><span class="step-number">01</span><h2 id="wordBankTitle">本轮词库</h2></div>
+            <p>每个单词使用一次</p>
+          </div>
+          <div id="wordBank" class="word-bank"></div>
+        </section>
+
+        <section class="quiz-wrap" aria-labelledby="quizTitle">
+          <div class="section-heading">
+            <div><span class="step-number">02</span><h2 id="quizTitle">选词填空</h2></div>
+            <p id="quizHint">完成全部 5 题后提交</p>
+          </div>
+          <form id="clozeForm" class="question-list"></form>
+          <div class="quiz-actions">
+            <button id="submitQuiz" class="submit-button" type="button">提交答案</button>
+            <button id="newRoundBottom" class="outline-button" type="button">再来一组</button>
+          </div>
+          <div id="scoreCard" class="score-card" hidden></div>
+        </section>
+      </section>
+
+      <section id="libraryView" class="view" aria-labelledby="libraryTitle">
+        <div class="hero library-hero">
+          <div>
+            <p class="eyebrow">VOCABULARY ARCHIVE</p>
+            <h1 id="libraryTitle">单词表库</h1>
+            <p>按专题查阅全部单词、音标、中文释义与固定搭配；不会的词会自动收进错题库。</p>
+          </div>
+          <div class="mistake-stat"><strong id="mistakeCount">0</strong><span>错题词</span></div>
+        </div>
+
+        <section class="library-wrap">
+          <div class="library-controls">
+            <div class="library-scope" role="group" aria-label="词库范围">
+              <button class="scope-button is-active" data-scope="all">专题词库</button>
+              <button class="scope-button" data-scope="mistakes">错题库 <span id="mistakeBadge">0</span></button>
+            </div>
+            <label class="word-search">
+              <span>搜索</span>
+              <input id="librarySearch" type="search" placeholder="输入英文单词…" autocomplete="off">
+            </label>
+          </div>
+          <div id="libraryUnits" class="library-units" aria-label="选择专题"></div>
+          <div class="library-summary">
+            <div><span id="libraryUnitTag" class="unit-tag">UNIT 1</span><h2 id="libraryPlay">Romeo and Juliet</h2></div>
+            <p id="libraryResultCount">80 个词</p>
+          </div>
+          <div class="vocab-table-wrap">
+            <table class="vocab-table">
+              <thead><tr><th>单词</th><th>音标</th><th>中文释义</th><th>固定搭配与补充</th><th>学习记录</th><th>完全掌握</th></tr></thead>
+              <tbody id="vocabTableBody"></tbody>
+            </table>
+            <div id="emptyLibrary" class="empty-library" hidden>这里暂时没有单词。</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <span>STAGEWORDS</span>
+      <p>题库源自课程 6 个单元、12 份重点词汇表</p>
+    </footer>
+  </div>
+
+  <script src="vocab-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
